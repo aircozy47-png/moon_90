@@ -9,115 +9,126 @@
   :root{
     --navy:#2E3A44;
     --navy-hi:#36434F;
-    --navy-lo:#252F38;
-    --dark:#141A20;
+    --navy-lo:#232D36;
+    --read:#F2F0EB;
+    --read-soft:rgba(242,240,235,.86);
     --grey:#D6D1CB;
     --white:#F0EEE9;
     --sage:#A8B8A1;
-    --mist:#DBE3D8;
     --blush:#E6CFC3;
     --line:rgba(214,209,203,.20);
-    --line-hi:rgba(214,209,203,.42);
-    --haze:rgba(214,209,203,.58);
+    --line-hi:rgba(214,209,203,.44);
+    --haze:rgba(214,209,203,.60);
     --ease:cubic-bezier(.4,0,.2,1);
-    --col:min(360px, 100vw - 48px);
+    --col:min(380px, 100vw - 44px);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
     background:
-      radial-gradient(115% 50% at 50% -4%, rgba(240,238,233,.10) 0%, transparent 58%),
-      linear-gradient(180deg, var(--navy-hi) 0%, var(--navy) 46%, var(--navy-lo) 100%);
+      radial-gradient(118% 48% at 50% -5%, rgba(240,238,233,.085) 0%, transparent 60%),
+      linear-gradient(180deg, var(--navy-hi) 0%, var(--navy) 44%, var(--navy-lo) 100%);
     background-color:var(--navy);
+    background-attachment:fixed;
     color:var(--grey);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
-    font-size:15px;line-height:1.75;letter-spacing:-.01em;
-    -webkit-font-smoothing:antialiased;overflow:hidden;
-    transition:background-color 2.4s var(--ease);
+    font-size:16px;line-height:1.75;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow:hidden;
   }
-  body.blackout{background-image:none;background-color:var(--dark)}
-  body.blackout #app{opacity:0;pointer-events:none;transition:opacity 2.4s var(--ease)}
-
-  #app{
-    height:100dvh;display:flex;flex-direction:column;align-items:center;
-    padding:max(20px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));
-  }
-  .scr{display:none;width:var(--col);flex:1;flex-direction:column}
-  .scr.on{display:flex;animation:in .5s var(--ease) both}
-  @keyframes in{from{opacity:0}to{opacity:1}}
-
-  .top{width:var(--col);height:32px;display:flex;align-items:center;flex:0 0 auto}
-  .top button{background:none;border:0;color:var(--haze);font:inherit;font-size:13.5px;
-    padding:6px 2px;cursor:pointer;letter-spacing:0;transition:color .3s var(--ease)}
+  #app{height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:max(18px,env(safe-area-inset-top)) 22px 0}
+  .top{width:var(--col);height:34px;display:flex;align-items:center;flex:0 0 auto;z-index:4}
+  .top button{background:none;border:0;color:var(--haze);font:inherit;font-size:14px;
+    padding:7px 2px;cursor:pointer;letter-spacing:0;transition:color .3s var(--ease)}
   .top button:hover{color:var(--white)}
   .right{margin-left:auto}
+
+  .scr{display:none;width:var(--col);flex:1;flex-direction:column;min-height:0}
+  .scr.on{display:flex;animation:in .55s var(--ease) both}
+  @keyframes in{from{opacity:0}to{opacity:1}}
   .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-  .bot{flex:0 0 auto;padding-top:24px}
+  .bot{flex:0 0 auto;padding:22px 0 max(26px,env(safe-area-inset-bottom))}
 
-  .date{font-size:15px;color:var(--haze);text-align:center}
-  .dur{font-size:13px;color:var(--haze);opacity:.6;text-align:center;margin-top:6px}
-
-  .btn{width:100%;background:none;border:1px solid var(--line);color:var(--grey);
-    font:inherit;font-size:15px;padding:17px;cursor:pointer;
+  /* 도착 */
+  .date{font-size:16px;color:var(--haze);text-align:center}
+  .dur{font-size:13.5px;color:var(--haze);opacity:.6;text-align:center;margin-top:7px}
+  .btn{width:100%;background:none;border:1px solid var(--line);color:var(--read);
+    font:inherit;font-size:16px;padding:18px;cursor:pointer;
     transition:border-color .35s var(--ease),background .35s var(--ease)}
-  .btn:hover{border-color:var(--line-hi);background:rgba(240,238,233,.04)}
-  .btn:active{background:rgba(240,238,233,.07)}
+  .btn:hover{border-color:var(--line-hi);background:rgba(240,238,233,.045)}
+  .btn:active{background:rgba(240,238,233,.075)}
   :focus-visible{outline:1px solid var(--haze);outline-offset:3px}
 
-  .intro p{font-size:16.5px;line-height:2;margin-bottom:1.5em}
+  .intro p{font-size:17px;line-height:2.05;margin-bottom:1.5em;color:var(--read)}
   .intro p:last-of-type{color:var(--haze)}
 
-  .card{display:block;width:100%;text-align:left;background:rgba(240,238,233,.025);
-    border:1px solid var(--line);color:var(--grey);font:inherit;
-    padding:26px 24px;cursor:pointer;margin-bottom:14px;position:relative;
-    transition:border-color .35s var(--ease),opacity .6s var(--ease),background .35s var(--ease)}
-  .card:hover{border-color:var(--line-hi);background:rgba(240,238,233,.05)}
-  .card b{display:block;font-size:18px;font-weight:400;line-height:1.5}
-  .card small{display:block;font-size:13px;color:var(--haze);margin-top:5px;letter-spacing:0}
-  .card.done{opacity:.32;cursor:default;pointer-events:none}
-  .card.done::after{content:"";position:absolute;left:24px;right:24px;top:50%;height:1px;
-    background:var(--grey);transform-origin:left;animation:strike .55s var(--ease) both}
-  @keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  .hubnote{text-align:center;font-size:13.5px;color:var(--haze);opacity:.7;margin-top:8px}
-
-  .wlabel{font-size:17px;margin-bottom:20px}
-  .paper{width:100%;background:var(--white);color:var(--navy);border:0;
-    padding:26px 22px;font:inherit;font-size:16px;line-height:2.05;letter-spacing:-.01em;
-    min-height:170px;resize:none;box-shadow:0 20px 52px rgba(20,26,32,.42)}
+  /* 본 화면 — 읽기 */
+  #s-main{overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #s-main::-webkit-scrollbar{display:none}
+  .reading{padding:18px 0 0}
+  .rtitle{
+    font-size:19px;line-height:1.48;font-weight:500;color:var(--white);
+    letter-spacing:-.018em;margin-bottom:19px;
+  }
+  .rbody p{
+    font-size:16px;line-height:1.55;color:var(--read-soft);
+    margin-bottom:.70em;letter-spacing:-.008em;word-break:keep-all;
+    white-space:pre-line;
+  }
+  .rbody p:last-child{margin-bottom:0}
+  .rbody p.q{color:var(--read);}
+  .wrap{padding:26px 0 0}
+  .wlabel{font-size:14.5px;color:var(--haze);margin-bottom:11px;letter-spacing:0}
+  .paper{
+    width:100%;background:var(--white);color:#262F38;border:0;
+    padding:16px 17px;font:inherit;font-size:16px;line-height:1.78;
+    letter-spacing:-.008em;min-height:82px;max-height:40vh;resize:none;overflow:hidden;
+    box-shadow:0 18px 46px rgba(16,22,28,.4);
+  }
   .paper::placeholder{color:#A9A59E}
-  .paper:focus{outline:none;box-shadow:0 20px 52px rgba(20,26,32,.42),0 0 0 1px var(--grey)}
+  .paper:focus{outline:none;box-shadow:0 18px 46px rgba(16,22,28,.4),0 0 0 1px var(--grey)}
+  .tail{height:74px;flex:0 0 auto}
 
-  .qlabel{font-size:17px;margin-bottom:22px;text-align:center}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .sound{background:rgba(240,238,233,.025);border:1px solid var(--line);
-    border-left:2px solid var(--c);color:var(--grey);font:inherit;font-size:16px;
-    padding:30px 0;cursor:pointer;transition:background .35s var(--ease),border-color .35s var(--ease)}
-  .sound:hover{background:rgba(240,238,233,.06);border-color:var(--line-hi);border-left-color:var(--c)}
+  /* 오늘은 여기까지 — 떠오르는 글자 */
+  .mark{
+    position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));
+    text-align:center;font-size:15px;letter-spacing:.05em;
+    color:var(--read);opacity:0;pointer-events:none;z-index:5;
+    transition:opacity 3.2s var(--ease);
+    text-shadow:0 2px 22px rgba(35,45,54,.95),0 0 44px rgba(35,45,54,.9);
+  }
+  .mark.on{opacity:.42}
 
-  .clock{font-size:34px;font-weight:200;text-align:center;
-    font-variant-numeric:tabular-nums;letter-spacing:.02em;
-    transition:color 1.2s var(--ease)}
+  /* 흐려짐 */
+  #dim{
+    position:fixed;inset:0;background:#131A20;opacity:0;z-index:9;
+    pointer-events:none;transition:opacity 3.4s var(--ease);
+  }
+  #dim.on{opacity:.93;pointer-events:auto;cursor:default}
 
-  .endline{font-size:21px;text-align:center;line-height:1.9;color:var(--white)}
-
+  /* 기록 */
   .month{display:flex;align-items:center;justify-content:center;gap:26px;
-    padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .month span{font-size:15px;min-width:120px;text-align:center}
-  .month button{background:none;border:0;color:var(--haze);font:inherit;font-size:15px;
+    padding-bottom:17px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .month span{font-size:15.5px;min-width:122px;text-align:center;color:var(--read)}
+  .month button{background:none;border:0;color:var(--haze);font:inherit;font-size:16px;
     padding:6px 10px;cursor:pointer}
   .month button:hover{color:var(--white)}
-  .month button[disabled]{opacity:.22;cursor:default}
-  .list{flex:1;overflow-y:auto;padding-top:8px;-webkit-overflow-scrolling:touch}
-  .entry{padding:20px 0;border-bottom:1px solid rgba(214,209,203,.12)}
-  .meta{font-size:12.5px;color:var(--haze);letter-spacing:0;margin-bottom:7px;
+  .month button[disabled]{opacity:.2;cursor:default}
+  .list{flex:1;overflow-y:auto;padding:6px 0 30px;-webkit-overflow-scrolling:touch}
+  .entry{padding:20px 0;border-bottom:1px solid rgba(214,209,203,.11)}
+  .meta{font-size:13px;color:var(--haze);letter-spacing:0;margin-bottom:8px;
     display:flex;align-items:center;gap:8px}
   .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
-  .line{font-size:15.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
-  .empty{color:var(--haze);text-align:center;padding:56px 0;font-size:14.5px}
-  .warn{text-align:center;font-size:12px;color:var(--blush);opacity:.75;
-    padding-top:14px;letter-spacing:0}
+  .line{font-size:16px;line-height:1.9;color:var(--read-soft);
+    white-space:pre-wrap;word-break:break-word}
+  .empty{color:var(--haze);text-align:center;padding:58px 0;font-size:15px}
 
-  @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+  @media (max-width:360px){
+    .rtitle{font-size:18.5px}
+    .rbody p{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -129,9 +140,7 @@
       <div class="date" id="today"></div>
       <div class="dur">90초</div>
     </div>
-    <div class="bot">
-      <button class="btn" id="start">시작하기</button>
-    </div>
+    <div class="bot"><button class="btn" id="start">시작하기</button></div>
   </section>
 
   <section class="scr intro" id="s-intro">
@@ -143,35 +152,16 @@
     <div class="bot"><button class="btn" id="ok">알겠어요</button></div>
   </section>
 
-  <section class="scr" id="s-hub">
-    <div class="mid">
-      <button class="card" id="c-write"><b>하루 끝내는 한 문장</b></button>
-      <button class="card" id="c-sound"><b>오늘의 소리</b><small>90초</small></button>
-      <div class="hubnote" id="hubnote" hidden>오늘은 끝났습니다</div>
+  <section class="scr" id="s-main">
+    <div class="reading">
+      <div class="rtitle" id="rtitle"></div>
+      <div class="rbody" id="rbody"></div>
     </div>
-  </section>
-
-  <section class="scr" id="s-write">
-    <div class="mid">
+    <div class="wrap">
       <div class="wlabel">하루 끝내는 한 문장</div>
-      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="4"></textarea>
+      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="2"></textarea>
     </div>
-    <div class="bot"><button class="btn" id="save">저장</button></div>
-  </section>
-
-  <section class="scr" id="s-pick">
-    <div class="mid">
-      <div class="qlabel">오늘은 어떤 소리로</div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <section class="scr" id="s-play">
-    <div class="mid"><div class="clock" id="clock">1:30</div></div>
-  </section>
-
-  <section class="scr" id="s-close">
-    <div class="mid"><div class="endline">오늘은 여기까지.</div></div>
+    <div class="tail"></div>
   </section>
 
   <section class="scr" id="s-log">
@@ -180,52 +170,90 @@
   </section>
 </div>
 
-<script>
-const SOUNDS=[["파도","#D6D1CB","wave"],["비","#DBE3D8","rain"],["바람","#A8B8A1","wind"],["장작","#E6CFC3","fire"]];
-const COLOR={},FILE={};
-SOUNDS.forEach(([n,c,f])=>{COLOR[n]=c;FILE[n]=f;});
-const KEY="moon:data", BODY_MS=90000;
+<div class="mark" id="mark">오늘은 여기까지</div>
+<div id="dim"></div>
 
-/* 저장 — API 실패 시 조용히 로컬로 내려간다 */
-let mode=null;
+<script>
+const DAYS = [{"day":1,"title":"나는 왜 예전의 내가 그리울까?","body":"오늘 문득 예전의 내 모습이 그리웠던 순간이 있었나요?\n\n오래된 사진을 보거나, 예전에 즐겨 듣던 음악을 듣다가 마음이 뭉클해졌던 순간.\n\n그때의 무엇이 그리웠나요?\n\n젊었던 모습?\n자유롭게 쓸 수 있었던 시간?\n무엇이든 시작할 수 있을 것 같았던 마음?\n\n어쩌면 그리운 것은 과거 자체가 아니라 그때 느꼈던 특정한 감정일지도 모릅니다.\n\n그렇다면 지금의 삶에서 나는 어떤 감정을 충분히 느끼지 못하고 있을까요?\n\n언제부터 그 감정이 내 일상에서 줄어들었을까요?\n\n오늘의 그리움을 따라가 보세요.\n\n그 안에는 지금의 내가 다시 만나고 싶은 나의 모습이 담겨 있을지도 모릅니다."},{"day":2,"title":"나는 왜 칭찬을 받아도 불편할까?","body":"오늘 누군가에게 칭찬을 받고도 마음껏 기뻐하지 못했던 순간이 있었나요?\n\n“잘하시네요.”\n\n“정말 대단하세요.”\n\n그 말을 듣자마자 별것 아니라며 자신을 낮추지는 않았나요?\n\n그때 느꼈던 감정은 무엇이었을까요?\n\n쑥스러움이었나요?\n기대에 부응해야 한다는 부담이었나요?\n칭찬받을 만큼 잘하지 못했다는 생각이었나요?\n\n나는 어떤 조건을 충족해야 스스로를 잘했다고 인정할 수 있을까요?\n\n혹시 그 기준이 다른 사람이 생각하는 것보다 훨씬 높은 것은 아닐까요?\n\n오늘은 칭찬을 받아들이기 어려웠던 이유를 살펴보세요.\n\n그 안에는 내가 나 자신을 평가하는 방식이 담겨 있을지도 모릅니다."},{"day":3,"title":"나는 왜 설명하고 싶어질까?","body":"오늘 누군가에게 나를 이해시키려고 애썼던 순간이 있었나요?\n\n이미 충분히 설명했는데도 상대방이 이해하지 못하는 것 같아 계속 말을 덧붙였던 순간.\n\n그때 나는 어떤 감정을 느꼈나요?\n\n답답함이었나요?\n억울함이었나요?\n잘못된 사람으로 보일까 봐 두려웠나요?\n\n만약 상대방이 끝내 나를 이해하지 못한다면, 나에게 어떤 일이 일어날 것 같았나요?\n\n혹시 이해받지 못하는 것을 거절당하는 것처럼 느끼고 있지는 않나요?\n\n나는 언제부터 누군가의 이해가 있어야 내 마음을 안심시킬 수 있었을까요?\n\n오늘의 답답함을 따라가다 보면 내가 관계에서 무엇을 필요로 하는 사람인지 발견할 수도 있습니다."},{"day":4,"title":"나는 왜 상대방의 조언이 불편할까?","body":"오늘 고민을 이야기했다가 상대방의 조언에 기분이 상했던 순간이 있었나요?\n\n분명 나를 위해 해준 말인데 이상하게 더 답답해졌던 순간.\n\n그때 내가 원했던 것은 무엇이었을까요?\n\n해결 방법이었나요?\n내 이야기를 들어주는 것이었나요?\n내가 느낀 감정을 이해해 주는 것이었나요?\n\n혹시 조언을 들으면서 내가 부족하거나 잘못하고 있다는 느낌을 받지는 않았나요?\n\n그렇다면 나는 어떤 말에 존중받는다고 느끼는 사람일까요?\n\n반대로 어떤 말에 내 마음이 무시당했다고 느낄까요?\n\n오늘의 불편함을 통해 내가 누군가에게 마음을 털어놓을 때 진짜 원하는 것이 무엇인지 알아보세요."},{"day":5,"title":"나는 왜 기다리는 것이 불안할까?","body":"오늘 어떤 결과를 기다리며 마음이 불편했던 순간이 있었나요?\n\n답장이 오기를 기다리거나, 누군가의 결정을 기다리거나, 아직 정해지지 않은 일을 계속 생각했던 순간.\n\n기다리는 동안 나는 어떤 상상을 했나요?\n\n잘될 가능성보다 잘못될 가능성을 먼저 떠올리지는 않았나요?\n\n그렇다면 내가 정말 두려웠던 것은 나쁜 결과였을까요?\n\n아니면 내가 아무것도 할 수 없는 상태였을까요?\n\n혹시 모든 상황을 미리 알아야 안심할 수 있다고 생각하며 살아온 것은 아닐까요?\n\n오늘의 불안을 통해 내가 어떤 조건에서 안전함을 느끼는 사람인지 알아보세요.\n\n불안은 내가 세상을 대하는 방식을 보여주는 단서가 될 수도 있습니다."},{"day":6,"title":"나는 왜 가까운 사람에게 더 예민할까?","body":"오늘 가족이나 가까운 사람에게 유난히 예민하게 반응했던 순간이 있었나요?\n\n다른 사람이 했다면 가볍게 넘겼을 행동인데, 그 사람이 하니 더 서운했던 순간.\n\n그 사람에게 나는 무엇을 기대하고 있었을까요?\n\n말하지 않아도 알아주기를?\n내 편이 되어주기를?\n다른 사람보다 나를 먼저 생각해 주기를?\n\n그 기대가 충족되지 않았을 때 어떤 기분이 들었나요?\n\n혹시 나는 가까운 관계일수록 이해받아야 한다고 생각하고 있지는 않나요?\n\n그렇다면 나에게 사랑받는다는 것은 어떤 의미일까요?\n\n오늘의 서운함을 따라가 보세요.\n\n내가 친밀한 관계에서 무엇을 가장 중요하게 여기는지 발견할 수 있을지도 모릅니다."},{"day":7,"title":"나는 왜 자꾸 괜찮다고 말할까?","body":"오늘 사실은 괜찮지 않았는데 괜찮다고 말했던 순간이 있었나요?\n\n불편했지만 웃었고, 속상했지만 별일 아니라고 넘겼던 순간.\n\n만약 그때 솔직하게 내 감정을 표현했다면 어떤 일이 생길 것 같았나요?\n\n분위기가 어색해질까 봐?\n상대방이 나를 예민하게 생각할까 봐?\n괜히 문제가 커질까 봐?\n\n혹시 이전에도 감정을 표현했다가 불편한 경험을 한 적이 있었나요?\n\n나는 언제부터 감정을 드러내는 것보다 감추는 것이 편하다고 느꼈을까요?\n\n오늘은 괜찮다고 말했던 순간의 진짜 마음을 떠올려 보세요.\n\n다른 사람에게 보여주는 나와 실제로 느끼는 나 사이에는 어떤 차이가 있을까요?\n\n오늘은 그 차이를 발견한 것만으로 충분합니다."},{"day":8,"title":"나는 왜 다른 사람의 실수가 불편할까?","body":"오늘 누군가의 실수를 보며 유난히 답답했던 순간이 있었나요?\n\n조금만 신경 쓰면 될 일을 왜 저렇게 하는지 이해되지 않았던 순간.\n\n그때 마음속으로 어떤 말을 했나요?\n\n‘저 정도는 당연히 해야 하는 거 아닌가?’\n\n그렇다면 내가 똑같은 실수를 했을 때는 자신에게 어떤 말을 하나요?\n\n다른 사람에게 느끼는 불편함 속에는 내가 나에게 적용하는 기준이 담겨 있을 때도 있습니다.\n\n혹시 나는 스스로에게도 실수할 여유를 주지 않고 있지는 않나요?\n\n그 기준은 언제부터 나에게 당연한 것이 되었을까요?\n\n오늘 느꼈던 답답함 속에서 내가 지켜온 기준을 하나 발견해 보세요.\n\n그 기준을 조금 느슨하게 해도 될지는 내일 생각해도 충분합니다."},{"day":9,"title":"나는 왜 먼저 연락하기가 망설여질까?","body":"오늘 보고 싶은 사람이 있었지만 먼저 연락하지 않았던 순간이 있었나요?\n\n휴대폰을 들었다가 내려놓고, 상대방이 먼저 연락해 주기를 기다렸던 순간.\n\n그때 어떤 감정이 들었나요?\n\n부담스러운 사람이 될까 봐 걱정됐나요?\n나만 관계를 소중하게 생각하는 것 같았나요?\n\n만약 내가 먼저 연락했는데 상대방의 반응이 시큰둥하다면 어떤 기분이 들 것 같나요?\n\n혹시 먼저 다가가는 행동을 관계에서 더 약한 위치에 서는 것으로 느끼고 있지는 않나요?\n\n나는 어떤 방식으로 상대방의 애정을 확인하고 있을까요?\n\n오늘의 망설임을 통해 내가 관계에서 마음을 표현하는 방식과 그 뒤에 있는 두려움을 살펴보세요."},{"day":10,"title":"나는 왜 좋은 일이 생겨도 걱정부터 할까?","body":"오늘 기분 좋은 일이 있었는데도 마음껏 즐기지 못했던 순간이 있었나요?\n\n일이 잘 풀렸는데 앞으로도 잘될지 걱정하고, 행복한 순간에도 이것이 언제 끝날지 생각했던 순간.\n\n나는 왜 기쁨을 느끼면서 동시에 불안해졌을까요?\n\n혹시 기대했다가 실망했던 경험이 떠오르나요?\n\n미리 걱정하면 나중에 덜 상처받을 수 있다고 생각하고 있지는 않나요?\n\n그렇다면 나에게 걱정은 미래를 준비하는 행동일까요?\n\n아니면 실망으로부터 나를 보호하는 방식일까요?\n\n오늘은 기쁨 뒤에 따라왔던 불안을 살펴보세요.\n\n오늘은 그 불안을 없애려 하기보다, 기쁨을 지키고 싶은 마음이 있었다는 것만 알아두어도 충분합니다."},{"day":11,"title":"나는 왜 누군가를 도와주고 서운해질까?","body":"오늘 누군가를 도와주고도 마음이 불편했던 순간이 있었나요?\n\n내가 먼저 해준 일이었는데 상대방의 반응이 기대와 달라 서운했던 순간.\n\n그때 나는 무엇을 바랐을까요?\n\n고맙다는 말?\n나를 기억해 주는 마음?\n언젠가 나도 도움받을 수 있다는 믿음?\n\n혹시 도움을 주는 행동을 통해 관계에서 나의 자리를 확인하고 싶었던 것은 아닐까요?\n\n아무것도 해주지 않아도 그 사람과 좋은 관계를 유지할 수 있다고 느끼나요?\n\n나는 누군가에게 필요한 사람일 때 더 안정감을 느끼지는 않나요?\n\n오늘의 서운함을 통해 내가 관계 속에서 어떤 방식으로 소속감과 애정을 느끼는지 살펴보세요."},{"day":12,"title":"나는 왜 결정하고도 계속 후회할까?","body":"오늘 어떤 선택을 하고 나서 다른 선택이 더 좋았을 것 같다고 생각했나요?\n\n물건을 사고 나서도, 약속을 정하고 나서도, 이미 결정한 일을 계속 비교했던 순간.\n\n그때 느꼈던 감정은 무엇이었나요?\n\n아쉬움이었나요?\n잘못 선택했다는 불안이었나요?\n\n만약 내 선택이 좋지 않은 결과를 가져온다면, 나는 자신에게 어떤 말을 할 것 같나요?\n\n혹시 잘못된 선택을 하는 것과 내가 부족한 사람이라는 것을 연결하고 있지는 않나요?\n\n나는 왜 선택할 때마다 정답을 찾아야 한다고 느낄까요?\n\n오늘의 후회를 따라가다 보면 내가 불완전한 선택을 얼마나 허용하며 살아가는 사람인지 알 수 있을지도 모릅니다."},{"day":13,"title":"나는 왜 부탁하는 것이 어려울까?","body":"오늘 누군가의 도움이 필요했지만 혼자 해결했던 일이 있었나요?\n\n부탁하면 훨씬 쉬웠을 텐데 결국 혼자 해냈던 순간.\n\n부탁하려고 했을 때 어떤 감정이 들었나요?\n\n미안함이었나요?\n부담을 주는 것 같았나요?\n약한 사람으로 보이기 싫었나요?\n\n반대로 누군가 나에게 도움을 요청했을 때도 그 사람을 그렇게 생각하나요?\n\n다른 사람에게는 허용하면서 나에게는 허용하지 않는 것이 있다면, 그 이유는 무엇일까요?\n\n혹시 혼자서 잘 해내야 한다는 기준을 오랫동안 가지고 살아온 것은 아닐까요?\n\n오늘은 도움을 요청하지 못했던 순간을 통해 내가 나에게 요구하는 모습을 살펴보세요.\n\n오늘은 그 기준을 바꾸기보다, 그런 기준이 있었다는 걸 알아차리는 것으로 충분합니다."},{"day":14,"title":"나는 왜 같은 감정을 반복해서 느낄까?","body":"오늘 느꼈던 감정 중 유난히 익숙한 감정이 있었나요?\n\n처음 겪는 상황인데도 이전에 느꼈던 서운함이나 불안, 답답함이 다시 찾아왔던 순간.\n\n그 감정을 느꼈던 다른 사건들도 떠올려 보세요.\n\n등장하는 사람도 다르고 상황도 다른데, 나는 어떤 공통된 생각을 하고 있었나요?\n\n‘결국 내가 해야 하는구나.’\n\n‘아무도 내 마음을 모르는구나.’\n\n‘나는 또 부족했구나.’\n\n혹시 특정한 상황에서 반복적으로 떠오르는 나만의 해석이 있지는 않나요?\n\n그 생각은 언제부터 나에게 익숙해졌을까요?\n\n오늘은 그 생각이 옳은지 판단하지 않아도 됩니다.\n\n그저 내가 세상을 어떤 시선으로 바라보고 있는지 발견해 보세요.\n\n나를 알아간다는 것은 익숙해서 보이지 않았던 내 마음을 발견하는 일이기도 합니다."}];
+const SOUNDS=[["파도","wave","#D6D1CB"],["비","rain","#DBE3D8"],["바람","wind","#A8B8A1"],["장작","fire","#E6CFC3"]];
+const NAME={},COLOR={};
+SOUNDS.forEach(([n,f,c])=>{NAME[f]=n;COLOR[f]=c;});
+const KEY="moon:v2", BODY_MS=90000, IDLE_MS=60000;
+
+/* ---------- 저장 ---------- */
+let local=false;
 async function sget(){
-  if(mode!=="local" && window.storage){
-    try{ const r=await window.storage.get(KEY); if(r&&r.value) return JSON.parse(r.value); }
-    catch(e){ mode="local"; }
+  if(!local && window.storage){
+    try{const r=await window.storage.get(KEY); if(r&&r.value) return JSON.parse(r.value);}
+    catch(e){local=true;}
   }
-  try{ const v=localStorage.getItem(KEY); return v?JSON.parse(v):null; }catch(e){ return null; }
+  try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null;}catch(e){return null;}
 }
 async function sset(d){
   const s=JSON.stringify(d);
-  if(mode!=="local" && window.storage){
-    try{ const r=await window.storage.set(KEY,s); if(r) return; }catch(e){}
-    mode="local";
+  if(!local && window.storage){
+    try{const r=await window.storage.set(KEY,s); if(r) return;}catch(e){}
+    local=true;
   }
-  try{ localStorage.setItem(KEY,s); }catch(e){}
+  try{localStorage.setItem(KEY,s);}catch(e){}
 }
-let data={onboarded:false,entries:[]};
+let data={onboarded:false,startDate:null,bag:[],last:null,entries:[]};
 
+/* ---------- 날짜 ---------- */
 const pad=n=>String(n).padStart(2,"0");
-const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;};
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayKey=()=>key(new Date());
 const krDate=k=>{const[,m,d]=k.split("-");return `${+m}월 ${+d}일`;};
+function dayGap(a,b){
+  const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d);};
+  return Math.round((p(b)-p(a))/86400000);
+}
+
+/* ---------- 소리 — 섞어서 하나씩 ---------- */
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function drawSound(){
+  if(!Array.isArray(data.bag)||!data.bag.length){
+    data.bag=shuffle(SOUNDS.map(s=>s[1]));
+    if(data.last && data.bag[0]===data.last && data.bag.length>1){
+      [data.bag[0],data.bag[1]]=[data.bag[1],data.bag[0]];
+    }
+  }
+  const f=data.bag.shift();
+  data.last=f;
+  return f;
+}
+
+/* ---------- 오늘 ---------- */
 function entry(){
-  let e=data.entries.find(x=>x.date===todayKey());
-  if(!e){e={date:todayKey(),line:"",sound:"",closed:false};data.entries.push(e);}
+  const t=todayKey();
+  let e=data.entries.find(x=>x.date===t);
+  if(!e){
+    if(!data.startDate) data.startDate=t;
+    let gap=dayGap(data.startDate,t); if(gap<0) gap=0;
+    e={date:t,day:((gap%14)+14)%14,sound:drawSound(),line:"",closed:false};
+    data.entries.push(e);
+  }
+  if(typeof e.day!=="number") e.day=0;
+  if(!e.sound) e.sound=drawSound();
   return e;
 }
 
+/* ---------- 오디오 ---------- */
 const audio={};
 function preload(){
-  [...SOUNDS.map(s=>s[2]),"close"].forEach(f=>{
-    const a=new Audio(`./audio/${f}.mp3`);
-    a.preload="auto";
-    a.addEventListener("error",()=>{console.warn("audio missing:",f);},{once:true});
+  [...SOUNDS.map(s=>s[1]),"close"].forEach(f=>{
+    const a=new Audio(`./audio/${f}.mp3`); a.preload="auto";
+    a.addEventListener("error",()=>console.warn("audio missing:",f),{once:true});
     audio[f]=a;
   });
 }
 function play(f){const a=audio[f];if(!a)return;try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>{});}catch(e){}}
 function stop(f){const a=audio[f];if(a){try{a.pause();a.currentTime=0;}catch(e){}}}
 
+/* ---------- 화면 ---------- */
 const $=id=>document.getElementById(id);
 function show(id,top){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -240,87 +268,117 @@ function bar(...els){const f=document.createElement("div");
   f.style.cssText="display:flex;align-items:center;width:100%";
   els.forEach(e=>f.appendChild(e));return f;}
 
+/* ---------- 흐려짐 ---------- */
+let idleT=null, armed=false;
+function wake(){
+  $("dim").classList.remove("on");
+  if(armed){clearTimeout(idleT); idleT=setTimeout(()=>$("dim").classList.add("on"), IDLE_MS);}
+}
+function armIdle(){armed=true;wake();}
+function disarmIdle(){armed=false;clearTimeout(idleT);$("dim").classList.remove("on");}
+["pointerdown","keydown","input","scroll","wheel","touchstart"].forEach(ev=>
+  window.addEventListener(ev,()=>{if(armed)wake();},{passive:true,capture:true}));
+$("dim").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();wake();});
+
+/* ---------- 도착 ---------- */
 function toArrive(){
+  disarmIdle(); $("mark").classList.remove("on"); stopBody();
   $("today").textContent=krDate(todayKey());
   show("s-arrive",mk("기록",openLog,true));
 }
-function toHub(){
+
+/* ---------- 본 화면 ---------- */
+let bodyT=null, playing=null;
+function stopBody(){
+  if(bodyT){clearTimeout(bodyT);bodyT=null;}
+  if(playing){stop(playing);playing=null;}
+}
+function toMain(){
   const e=entry();
-  $("c-write").classList.toggle("done",!!e.line);
-  $("c-sound").classList.toggle("done",!!e.sound);
-  const fin=e.line&&e.sound;
-  $("hubnote").hidden=!(fin&&e.closed);
-  show("s-hub",mk("←",toArrive));
-  if(fin&&!e.closed) setTimeout(toClose,700);
-}
-function toWrite(){
-  $("paper").value=entry().line||"";
-  show("s-write",mk("←",toHub));
-  setTimeout(()=>$("paper").focus(),260);
-}
-$("save").onclick=async()=>{
-  const v=$("paper").value.trim();
-  if(!v){$("paper").focus();return;}
-  entry().line=v; await sset(data); toHub();
-};
-function toPick(){
-  const g=$("grid");g.innerHTML="";
-  SOUNDS.forEach(([n,c,f])=>{
-    const b=document.createElement("button");
-    b.className="sound";b.textContent=n;b.style.setProperty("--c",c);
-    b.onclick=()=>toPlay(n);g.appendChild(b);
+  const d=DAYS[e.day]||DAYS[0];
+  $("rtitle").textContent=d.title;
+  const rb=$("rbody"); rb.innerHTML="";
+  d.body.split(/\n\s*\n/).forEach(t=>{
+    const p=document.createElement("p");
+    const s=t.trim();
+    p.textContent=s;
+    if(s.endsWith("?")) p.className="q";
+    rb.appendChild(p);
   });
-  show("s-pick",mk("←",toHub));
+  $("paper").value=e.line||"";
+  show("s-main",mk("←",toArrive)); grow();
+  $("s-main").scrollTop=0;
+
+  if(e.closed){
+    $("mark").classList.add("on");
+    armIdle();
+  }else{
+    $("mark").classList.remove("on");
+    playing=e.sound; play(playing);
+    bodyT=setTimeout(closeDay, BODY_MS);
+  }
 }
-let timer=null;
-function toPlay(n){
-  show("s-play",null);
-  $("clock").style.color=COLOR[n];
-  play(FILE[n]);
-  const end=Date.now()+BODY_MS;
-  const tick=()=>{
-    const left=Math.max(0,end-Date.now()), s=Math.ceil(left/1000);
-    $("clock").textContent=`${Math.floor(s/60)}:${pad(s%60)}`;
-    if(left<=0){clearInterval(timer);timer=null;stop(FILE[n]);entry().sound=n;sset(data).then(toHub);}
-  };
-  tick(); timer=setInterval(tick,250);
+async function closeDay(){
+  bodyT=null;
+  if(playing){stop(playing);playing=null;}
+  const e=entry(); e.closed=true; await sset(data);
+  play("close");
+  $("mark").classList.add("on");
+  setTimeout(armIdle, 7000);
 }
-async function toClose(){
-  entry().closed=true; await sset(data);
-  show("s-close",null);
-  setTimeout(()=>play("close"),900);
-  setTimeout(()=>document.body.classList.add("blackout"),7200);
+
+/* ---------- 자동 저장 ---------- */
+let saveT=null;
+function autosave(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{entry().line=$("paper").value;sset(data);},400);
 }
+function grow(){const t=$("paper");t.style.height="auto";t.style.height=Math.max(82,t.scrollHeight)+"px";}
+$("paper").addEventListener("input",()=>{grow();autosave();});
+function flush(){clearTimeout(saveT);if($("s-main").classList.contains("on")){entry().line=$("paper").value;sset(data);}}
+window.addEventListener("pagehide",flush);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush();});
+
+/* ---------- 기록 ---------- */
 let cur=new Date();
-function openLog(){cur=new Date();renderLog();show("s-log",bar(mk("←",toArrive),mk("내려받기",download,true)));}
+function openLog(){
+  disarmIdle(); stopBody(); $("mark").classList.remove("on");
+  cur=new Date(); renderLog();
+  show("s-log",bar(mk("←",toArrive),mk("내려받기",download,true)));
+}
 function renderLog(){
   const y=cur.getFullYear(),m=cur.getMonth()+1,now=new Date();
   $("mlabel").textContent=`${y}년 ${m}월`;
   $("next").disabled=(y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth()+1));
-  const rows=data.entries.filter(e=>e.date.startsWith(`${y}-${pad(m)}`)&&e.line)
+  const rows=data.entries.filter(e=>e.date.startsWith(`${y}-${pad(m)}`)&&e.line&&e.line.trim())
     .sort((a,b)=>b.date.localeCompare(a.date));
   const list=$("list");
   if(!rows.length){list.innerHTML=`<div class="empty">첫 밤을 기다리고 있습니다.</div>`;return;}
   list.innerHTML=rows.map(e=>`<div class="entry"><div class="meta">
-    ${e.sound?`<span class="dot" style="background:${COLOR[e.sound]||"var(--haze)"}"></span>`:""}
-    <span>${krDate(e.date)}${e.sound?" · "+e.sound:""}</span></div>
+    ${e.sound?`<span class="dot" style="background:${COLOR[e.sound]||"#D6D1CB"}"></span>`:""}
+    <span>${krDate(e.date)}${e.sound?" · "+(NAME[e.sound]||""):""}</span></div>
     <div class="line"></div></div>`).join("");
   list.querySelectorAll(".line").forEach((el,i)=>el.textContent=rows[i].line);
 }
 $("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);renderLog();};
 $("next").onclick=()=>{cur.setMonth(cur.getMonth()+1);renderLog();};
 function download(){
-  const rows=data.entries.filter(e=>e.line).sort((a,b)=>a.date.localeCompare(b.date));
-  const txt="모온 기록\n\n"+rows.map(e=>`${e.date}  ${e.sound||""}\n${e.line}\n`).join("\n");
+  const rows=data.entries.filter(e=>e.line&&e.line.trim()).sort((a,b)=>a.date.localeCompare(b.date));
+  const txt="모온 기록\n\n"+rows.map(e=>`${e.date}  ${NAME[e.sound]||""}\n${e.line}\n`).join("\n");
   const url=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));
   const a=document.createElement("a");a.href=url;a.download="모온_기록.txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-$("start").onclick=()=>{data.onboarded?toHub():show("s-intro",null);};
-$("ok").onclick=async()=>{data.onboarded=true;await sset(data);toHub();};
-$("c-write").onclick=toWrite;
-$("c-sound").onclick=toPick;
-(async()=>{const s=await sget();if(s&&Array.isArray(s.entries))data=s;preload();toArrive();})();
+
+/* ---------- 연결 ---------- */
+$("start").onclick=()=>{ data.onboarded?toMain():show("s-intro",null); };
+$("ok").onclick=async()=>{ data.onboarded=true; await sset(data); toMain(); };
+
+(async()=>{
+  const s=await sget();
+  if(s&&Array.isArray(s.entries)) data=Object.assign(data,s);
+  preload(); toArrive();
+})();
 </script>
 </body>
 </html>
