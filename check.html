@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2E3A44"><title>모온 점검</title>
+<style>
+ *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+ body{background:#2E3A44;color:#D6D1CB;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:15px;line-height:1.7;letter-spacing:-.01em;padding:26px 20px 60px}
+ .w{max-width:420px;margin:0 auto}
+ h1{font-size:19px;font-weight:500;color:#F0EEE9;margin-bottom:6px}
+ .sub{font-size:13.5px;color:rgba(214,209,203,.6);margin-bottom:30px}
+ h2{font-size:15px;font-weight:500;color:#F0EEE9;margin:30px 0 13px;
+    padding-bottom:9px;border-bottom:1px solid rgba(214,209,203,.2)}
+ .note{font-size:13px;color:rgba(214,209,203,.6);margin-bottom:14px;line-height:1.75}
+ .s{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+ .s em{font-style:normal;font-size:14.5px;min-width:46px;
+   border-left:2px solid var(--c);padding-left:9px}
+ audio{flex:1;height:34px;min-width:0}
+ .d{display:flex;align-items:baseline;gap:10px;padding:13px 0;
+   border-bottom:1px solid rgba(214,209,203,.11);color:#D6D1CB;text-decoration:none}
+ .d b{font-weight:400;font-size:13px;color:rgba(214,209,203,.6);min-width:42px}
+ .d span{font-size:14.5px;color:#F2F0EB}
+ .d:active{opacity:.55}
+ .today{margin-top:26px;padding:15px 16px;border:1px solid rgba(214,209,203,.2);
+   font-size:14px;color:#F2F0EB}
+ .today b{font-weight:500}
+ a.back{display:block;margin-top:34px;text-align:center;font-size:14px;
+   color:rgba(214,209,203,.6);text-decoration:none}
+</style></head><body><div class="w">
+
+<h1>모온 점검</h1>
+<div class="sub">14일치 글과 소리를 지금 다 확인할 수 있습니다.<br>여기서 뭘 하든 실제 기록에는 남지 않습니다.</div>
+
+<h2>소리 5개</h2>
+<div class="note">▶︎를 눌러 직접 들어보세요. 4개는 각 90초, 종소리는 6초입니다.</div>
+<div class="s" style="--c:#D6D1CB"><em>파도</em><audio controls preload="none" src="./audio/wave.mp3"></audio></div>
+<div class="s" style="--c:#DBE3D8"><em>비</em><audio controls preload="none" src="./audio/rain.mp3"></audio></div>
+<div class="s" style="--c:#A8B8A1"><em>바람</em><audio controls preload="none" src="./audio/wind.mp3"></audio></div>
+<div class="s" style="--c:#E6CFC3"><em>장작</em><audio controls preload="none" src="./audio/fire.mp3"></audio></div>
+<div class="s" style="--c:#F0EEE9"><em>종소리</em><audio controls preload="none" src="./audio/close.mp3"></audio></div>
+
+<h2>14일치 글</h2>
+<div class="note">일차를 누르면 그날 화면이 실제로 열리고 소리도 자동으로 재생됩니다.<br>돌아올 때는 왼쪽 위 ←를 누르세요.</div>
+<a class="d" href="./?day=1"><b>1일차</b><span>나는 왜 예전의 내가 그리울까?</span></a>
+<a class="d" href="./?day=2"><b>2일차</b><span>나는 왜 칭찬을 받아도 불편할까?</span></a>
+<a class="d" href="./?day=3"><b>3일차</b><span>나는 왜 설명하고 싶어질까?</span></a>
+<a class="d" href="./?day=4"><b>4일차</b><span>나는 왜 상대방의 조언이 불편할까?</span></a>
+<a class="d" href="./?day=5"><b>5일차</b><span>나는 왜 기다리는 것이 불안할까?</span></a>
+<a class="d" href="./?day=6"><b>6일차</b><span>나는 왜 가까운 사람에게 더 예민할까?</span></a>
+<a class="d" href="./?day=7"><b>7일차</b><span>나는 왜 자꾸 괜찮다고 말할까?</span></a>
+<a class="d" href="./?day=8"><b>8일차</b><span>나는 왜 다른 사람의 실수가 불편할까?</span></a>
+<a class="d" href="./?day=9"><b>9일차</b><span>나는 왜 먼저 연락하기가 망설여질까?</span></a>
+<a class="d" href="./?day=10"><b>10일차</b><span>나는 왜 좋은 일이 생겨도 걱정부터 할까?</span></a>
+<a class="d" href="./?day=11"><b>11일차</b><span>나는 왜 누군가를 도와주고 서운해질까?</span></a>
+<a class="d" href="./?day=12"><b>12일차</b><span>나는 왜 결정하고도 계속 후회할까?</span></a>
+<a class="d" href="./?day=13"><b>13일차</b><span>나는 왜 부탁하는 것이 어려울까?</span></a>
+<a class="d" href="./?day=14"><b>14일차</b><span>나는 왜 같은 감정을 반복해서 느낄까?</span></a>
+
+<div class="today" id="today"></div>
+
+<a class="back" href="./">실제 화면으로 가기</a>
+</div>
+<script>
+const D=[{"day":1,"title":"나는 왜 예전의 내가 그리울까?"},{"day":2,"title":"나는 왜 칭찬을 받아도 불편할까?"},{"day":3,"title":"나는 왜 설명하고 싶어질까?"},{"day":4,"title":"나는 왜 상대방의 조언이 불편할까?"},{"day":5,"title":"나는 왜 기다리는 것이 불안할까?"},{"day":6,"title":"나는 왜 가까운 사람에게 더 예민할까?"},{"day":7,"title":"나는 왜 자꾸 괜찮다고 말할까?"},{"day":8,"title":"나는 왜 다른 사람의 실수가 불편할까?"},{"day":9,"title":"나는 왜 먼저 연락하기가 망설여질까?"},{"day":10,"title":"나는 왜 좋은 일이 생겨도 걱정부터 할까?"},{"day":11,"title":"나는 왜 누군가를 도와주고 서운해질까?"},{"day":12,"title":"나는 왜 결정하고도 계속 후회할까?"},{"day":13,"title":"나는 왜 부탁하는 것이 어려울까?"},{"day":14,"title":"나는 왜 같은 감정을 반복해서 느낄까?"}];
+const S=[["파도","wave"],["비","rain"],["바람","wind"],["장작","fire"]];
+function pad(n){return String(n).padStart(2,"0")}
+function k(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function gap(a,b){const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};
+  return Math.round((p(b)-p(a))/86400000)}
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem("moon:v2"))}catch(e){}
+const el=document.getElementById("today");
+if(saved&&saved.startDate){
+  const g=((gap(saved.startDate,k(new Date()))%14)+14)%14;
+  const today=(saved.entries||[]).find(e=>e.date===k(new Date()));
+  const sn=today&&today.sound?(S.find(s=>s[1]===today.sound)||["",""])[0]:"아직 안 열었습니다";
+  el.innerHTML="오늘은 <b>"+(g+1)+"일차</b>입니다.<br>오늘 걸린 소리: <b>"+sn+"</b><br>"
+    +"<span style='font-size:13px;opacity:.6'>시작한 날: "+saved.startDate+"</span>";
+}else{
+  el.innerHTML="아직 한 번도 열지 않으셨습니다.<br><span style='font-size:13px;opacity:.6'>처음 여는 날이 1일차가 되고, 15일째에 다시 1일차로 돌아옵니다.</span>";
+}
+</script></body></html>

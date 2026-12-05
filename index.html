@@ -179,6 +179,9 @@ const SOUNDS=[["파도","wave","#D6D1CB"],["비","rain","#DBE3D8"],["바람","wi
 const NAME={},COLOR={};
 SOUNDS.forEach(([n,f,c])=>{NAME[f]=n;COLOR[f]=c;});
 const KEY="moon:v2", BODY_MS=90000, IDLE_MS=60000;
+const Q=new URLSearchParams(location.search);
+const TEST_DAY = Q.has("day") ? Math.min(14,Math.max(1,parseInt(Q.get("day"))||1))-1 : null;
+const TEST_SND = Q.get("sound");
 
 /* ---------- 저장 ---------- */
 let local=false;
@@ -190,6 +193,7 @@ async function sget(){
   try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null;}catch(e){return null;}
 }
 async function sset(d){
+  if(TEST_DAY!==null) return;            // 점검 모드에서는 저장하지 않음
   const s=JSON.stringify(d);
   if(!local && window.storage){
     try{const r=await window.storage.set(KEY,s); if(r) return;}catch(e){}
@@ -227,7 +231,16 @@ function drawSound(){
 }
 
 /* ---------- 오늘 ---------- */
+let preview=null;
 function entry(){
+  if(TEST_DAY!==null){
+    if(!preview){
+      const ok=SOUNDS.some(s=>s[1]===TEST_SND);
+      preview={date:todayKey(),day:TEST_DAY,
+               sound: ok?TEST_SND:SOUNDS[TEST_DAY%4][1], line:"",closed:false};
+    }
+    return preview;
+  }
   const t=todayKey();
   let e=data.entries.find(x=>x.date===t);
   if(!e){
@@ -306,7 +319,8 @@ function toMain(){
     rb.appendChild(p);
   });
   $("paper").value=e.line||"";
-  show("s-main",mk("←",toArrive)); grow();
+  show("s-main",mk(TEST_DAY!==null?("← 점검 "+(TEST_DAY+1)+"일차 · "+(NAME[e.sound]||"")):"←",
+       TEST_DAY!==null?()=>location.href="./check.html":toArrive)); grow();
   $("s-main").scrollTop=0;
 
   if(e.closed){
@@ -371,7 +385,7 @@ function download(){
 }
 
 /* ---------- 연결 ---------- */
-$("start").onclick=()=>{ data.onboarded?toMain():show("s-intro",null); };
+$("start").onclick=()=>{ (data.onboarded||TEST_DAY!==null)?toMain():show("s-intro",null); };
 $("ok").onclick=async()=>{ data.onboarded=true; await sset(data); toMain(); };
 
 (async()=>{
