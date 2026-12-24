@@ -64,7 +64,27 @@
   .intro p:last-of-type{color:var(--haze)}
 
   /* 본 화면 — 읽기 */
-  .wlabel{font-size:15px;text-align:center;color:var(--haze);margin-bottom:11px;letter-spacing:0}
+  #s-main{overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #s-main::-webkit-scrollbar{display:none}
+  .reading{padding:18px 0 0}
+  .card{
+    border:1px solid #A8B8A1;
+    background:rgba(240,238,233,.028);
+    padding:24px 17px 26px;
+  }
+  .rtitle{
+    font-size:19px;line-height:1.48;font-weight:500;color:var(--white);
+    letter-spacing:-.018em;margin-bottom:19px;
+  }
+  .rbody p{
+    font-size:16px;line-height:1.55;color:var(--read-soft);
+    margin-bottom:.70em;letter-spacing:-.008em;word-break:keep-all;
+    white-space:pre-line;
+  }
+  .rbody p:last-child{margin-bottom:0}
+  .rbody p.q{color:var(--read);}
+  .wrap{padding:26px 0 0}
+  .wlabel{font-size:14.5px;color:var(--haze);margin-bottom:11px;letter-spacing:0}
   .paper{
     width:100%;background:var(--white);color:#262F38;border:0;
     padding:16px 17px;font:inherit;font-size:16px;line-height:1.78;
@@ -73,6 +93,7 @@
   }
   .paper::placeholder{color:#A9A59E}
   .paper:focus{outline:none;box-shadow:0 18px 46px rgba(16,22,28,.4),0 0 0 1px var(--grey)}
+  .tail{height:74px;flex:0 0 auto}
 
   /* 오늘은 여기까지 — 떠오르는 글자 */
   .mark{
@@ -108,6 +129,10 @@
     white-space:pre-wrap;word-break:break-word}
   .empty{color:var(--haze);text-align:center;padding:58px 0;font-size:15px}
 
+  @media (max-width:360px){
+    .rtitle{font-size:18.5px}
+    .rbody p{font-size:15.5px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -133,10 +158,17 @@
   </section>
 
   <section class="scr" id="s-main">
-    <div class="mid">
-      <div class="wlabel">하루 끝내는 한 문장</div>
-      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="3"></textarea>
+    <div class="reading">
+      <div class="card">
+        <div class="rtitle" id="rtitle"></div>
+        <div class="rbody" id="rbody"></div>
+      </div>
     </div>
+    <div class="wrap">
+      <div class="wlabel">하루 끝내는 한 문장</div>
+      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="2"></textarea>
+    </div>
+    <div class="tail"></div>
   </section>
 
   <section class="scr" id="s-log">
@@ -149,6 +181,8 @@
 <div id="dim"></div>
 
 <script>
+const SPLIT = /\n\s*\n/;
+const TODAY = {"title":"나는 왜 내 이야기를 쉽게 꺼내지 못할까?","body":"오늘 누군가와 대화하다가 내 이야기를 하려던 순간이 있었나요?\n\n하지만 막상 입을 열려니 망설여져서 다른 이야기로 넘어갔던 순간.\n\n그때 어떤 감정이 들었나요?\n\n부끄러웠나요?\n이상하게 볼까 봐 걱정됐나요?\n내 이야기가 별로 중요하지 않다고 느꼈나요?\n\n만약 상대방이 내 이야기를 듣고 좋지 않은 반응을 보인다면 무엇이 가장 두려울까요?\n\n혹시 나는 내 생각이나 경험이 다른 사람에게 받아들여질 만한 가치가 있는지 먼저 판단하고 있지는 않나요?\n\n오늘 꺼내지 못했던 이야기를 떠올려 보세요.\n\n그 이야기를 숨기고 싶었던 이유 속에 내가 타인에게 보여주기 어려워하는 모습이 담겨 있을지도 모릅니다."};
 const SOUNDS=[["파도","wave","#D6D1CB"],["비","rain","#DBE3D8"],["바람","wind","#A8B8A1"],["장작","fire","#E6CFC3"]];
 const NAME={},COLOR={};
 SOUNDS.forEach(([n,f,c])=>{NAME[f]=n;COLOR[f]=c;});
@@ -259,8 +293,14 @@ function stopBody(){
 }
 function toMain(){
   const e=entry();
+  $("rtitle").textContent=TODAY.title;
+  const rb=$("rbody"); rb.innerHTML="";
+  TODAY.body.split(SPLIT).forEach(t=>{
+    const p=document.createElement("p"); p.textContent=t.trim(); rb.appendChild(p);
+  });
   $("paper").value=e.line||"";
   show("s-main",mk("←",toArrive)); grow();
+  $("s-main").scrollTop=0;
 
   if(e.closed){
     $("mark").classList.add("on");
