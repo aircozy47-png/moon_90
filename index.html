@@ -64,27 +64,7 @@
   .intro p:last-of-type{color:var(--haze)}
 
   /* 본 화면 — 읽기 */
-  #s-main{overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  #s-main::-webkit-scrollbar{display:none}
-  .reading{padding:18px 0 0}
-  .card{
-    border:1px solid #A8B8A1;
-    background:rgba(240,238,233,.028);
-    padding:24px 17px 26px;
-  }
-  .rtitle{
-    font-size:19px;line-height:1.48;font-weight:500;color:var(--white);
-    letter-spacing:-.018em;margin-bottom:19px;
-  }
-  .rbody p{
-    font-size:16px;line-height:1.55;color:var(--read-soft);
-    margin-bottom:.70em;letter-spacing:-.008em;word-break:keep-all;
-    white-space:pre-line;
-  }
-  .rbody p:last-child{margin-bottom:0}
-  .rbody p.q{color:var(--read);}
-  .wrap{padding:26px 0 0}
-  .wlabel{font-size:14.5px;color:var(--haze);margin-bottom:11px;letter-spacing:0}
+  .wlabel{font-size:15px;text-align:center;color:var(--haze);margin-bottom:11px;letter-spacing:0}
   .paper{
     width:100%;background:var(--white);color:#262F38;border:0;
     padding:16px 17px;font:inherit;font-size:16px;line-height:1.78;
@@ -93,7 +73,6 @@
   }
   .paper::placeholder{color:#A9A59E}
   .paper:focus{outline:none;box-shadow:0 18px 46px rgba(16,22,28,.4),0 0 0 1px var(--grey)}
-  .tail{height:74px;flex:0 0 auto}
 
   /* 오늘은 여기까지 — 떠오르는 글자 */
   .mark{
@@ -129,10 +108,6 @@
     white-space:pre-wrap;word-break:break-word}
   .empty{color:var(--haze);text-align:center;padding:58px 0;font-size:15px}
 
-  @media (max-width:360px){
-    .rtitle{font-size:18.5px}
-    .rbody p{font-size:15.5px}
-  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -158,17 +133,10 @@
   </section>
 
   <section class="scr" id="s-main">
-    <div class="reading">
-      <div class="card">
-        <div class="rtitle" id="rtitle"></div>
-        <div class="rbody" id="rbody"></div>
-      </div>
-    </div>
-    <div class="wrap">
+    <div class="mid">
       <div class="wlabel">하루 끝내는 한 문장</div>
-      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="2"></textarea>
+      <textarea class="paper" id="paper" placeholder="한 문장이면 충분합니다" rows="3"></textarea>
     </div>
-    <div class="tail"></div>
   </section>
 
   <section class="scr" id="s-log">
@@ -181,15 +149,10 @@
 <div id="dim"></div>
 
 <script>
-const DAYS = [{"day":1,"title":"나는 왜 다른 사람 앞에서 나를 꾸밀까?","body":"오늘 다른 사람을 만나기 전에 옷이나 외모를 평소보다 신경 썼던 순간이 있었나요?\n\n상대방에게 어떻게 보일지 고민하며 말이나 행동까지 조심했던 순간도 좋습니다.\n\n그때 어떤 마음이었나요?\n\n잘 보이고 싶었나요?\n초라하게 보이고 싶지 않았나요?\n\n만약 꾸미지 않은 모습 그대로 사람들을 만났다면 어떤 기분이 들었을까요?\n\n혹시 나는 있는 그대로의 모습보다 누군가에게 보여주는 모습이 더 중요하다고 생각하며 살아온 것은 아닐까요?\n\n나는 어떤 모습일 때 스스로 가치 있는 사람이라고 느낄까요?\n\n오늘 다른 사람에게 보여주고 싶었던 나의 모습을 통해 내가 인정받고 싶은 부분을 찾아보세요."},{"day":2,"title":"나는 왜 누군가의 성공을 불편하게 느낄까?","body":"오늘 주변 사람의 좋은 소식이나 성과를 들었을 때 어떤 기분이 들었나요?\n\n축하하면서도 마음 한구석이 불편했던 순간이 있었나요?\n\n그 사람의 성공이 나에게 어떤 의미로 다가왔을까요?\n\n내가 뒤처진 것 같았나요?\n내 가능성이 작아진 것 같았나요?\n\n만약 그 사람이 성공하지 않았다면 나는 지금과 같은 기분이었을까요?\n\n어쩌면 나는 다른 사람의 성공을 나의 위치를 판단하는 기준으로 사용하고 있는지도 모릅니다.\n\n나는 언제부터 다른 사람과 나의 위치를 비교하며 나를 평가했을까요?\n\n오늘 느낀 불편함을 따라가다 보면 내가 스스로에게 정해놓은 성공의 기준을 발견할 수 있습니다."},{"day":3,"title":"나는 왜 내 물건을 쉽게 버리지 못할까?","body":"오늘 정리하다가 오래된 물건 하나를 발견했나요?\n\n이제 사용하지 않지만 버리기는 아까워 다시 서랍에 넣어둔 물건.\n\n그 물건을 버리려고 할 때 어떤 기분이 들었나요?\n\n아까웠나요?\n추억이 사라질 것 같았나요?\n언젠가 필요할 것 같았나요?\n\n물건 자체보다 그 안에 담긴 기억이나 가능성을 놓기 어려운 것일 수도 있습니다.\n\n나는 물건을 잃는 것과 무엇인가를 잃는다는 느낌을 연결하고 있지는 않을까요?\n\n오늘 버리지 못했던 물건 하나를 떠올려 보세요.\n\n그 물건을 계속 간직하고 싶은 진짜 이유는 무엇일까요?"},{"day":4,"title":"나는 왜 내 이야기를 쉽게 꺼내지 못할까?","body":"오늘 누군가와 대화하다가 내 이야기를 하려던 순간이 있었나요?\n\n하지만 막상 입을 열려니 망설여져서 다른 이야기로 넘어갔던 순간.\n\n그때 어떤 감정이 들었나요?\n\n부끄러웠나요?\n이상하게 볼까 봐 걱정됐나요?\n내 이야기가 별로 중요하지 않다고 느꼈나요?\n\n만약 상대방이 내 이야기를 듣고 좋지 않은 반응을 보인다면 무엇이 가장 두려울까요?\n\n혹시 나는 내 생각이나 경험이 다른 사람에게 받아들여질 만한 가치가 있는지 먼저 판단하고 있지는 않나요?\n\n오늘 꺼내지 못했던 이야기를 떠올려 보세요.\n\n그 이야기를 숨기고 싶었던 이유 속에 내가 타인에게 보여주기 어려워하는 모습이 담겨 있을지도 모릅니다."},{"day":5,"title":"나는 왜 누군가에게 지적받으면 오래 기억할까?","body":"오늘 누군가에게 지적받았던 순간이 있었나요?\n\n별것 아닌 말이었는데 집에 돌아와서도 계속 생각나는 순간.\n\n그때 나는 어떤 기분이었나요?\n\n창피했나요?\n억울했나요?\n내 능력을 의심받는 것 같았나요?\n\n그 사람이 지적한 행동과 내가 느낀 감정 사이에는 어떤 차이가 있었을까요?\n\n혹시 잘못을 지적받는 순간, 내가 잘못한 사람이 아니라 부족한 사람이라고 느끼지는 않나요?\n\n나는 실수와 나 자신의 가치를 얼마나 강하게 연결하고 있을까요?\n\n오늘 유난히 마음에 남았던 지적 하나를 떠올려 보세요.\n\n그 말이 왜 그렇게 아팠는지 살펴보면 내가 스스로에게 허용하지 않는 것이 무엇인지 알 수 있을지도 모릅니다."},{"day":6,"title":"나는 왜 혼자 있는 시간이 어색할까?","body":"오늘 혼자 있는 시간이 생겼을 때 무엇을 했나요?\n\n휴대폰을 확인하거나, 영상을 틀거나, 누군가에게 연락하지는 않았나요?\n\n아무것도 하지 않고 혼자 있는 것이 오히려 어색했던 순간이 있었나요?\n\n그때 어떤 기분이 들었을까요?\n\n심심함이었나요?\n외로움이었나요?\n무언가 놓치고 있는 것 같은 불안함이었나요?\n\n만약 아무도 나를 찾지 않고 아무런 일정도 없다면 나는 그 시간을 어떻게 보내고 싶을까요?\n\n혹시 혼자 있는 시간에 익숙하지 않은 것이 아니라, 혼자 있을 때 마주하게 되는 생각이 불편한 것은 아닐까요?\n\n오늘 혼자 있을 때의 감정을 통해 내가 나 자신과 함께 있는 시간을 어떻게 느끼는지 살펴보세요."},{"day":7,"title":"나는 왜 무언가를 시작하기 전에 망설일까?","body":"오늘 해보고 싶었던 일이 있었지만 시작하지 못했던 순간이 있었나요?\n\n배우고 싶은 것이 있었거나, 새로운 일을 계획했지만 다음으로 미뤘던 순간.\n\n그때 어떤 생각이 들었나요?\n\n잘할 수 있을까?\n괜히 시간만 낭비하는 건 아닐까?\n시작했는데 끝까지 못 하면 어떡하지?\n\n그 일을 시작하지 않았을 때는 어떤 기분이 들었나요?\n\n안도감이었나요?\n아쉬움이었나요?\n\n혹시 시작하지 않는 것이 실패하지 않는 가장 안전한 방법이라고 느끼고 있지는 않나요?\n\n오늘 미뤄둔 일 하나를 떠올려 보세요.\n\n내가 정말 원하지 않는 일인지, 아니면 시작했을 때 마주할 감정이 두려운 것인지 살펴보세요."},{"day":8,"title":"나는 왜 내 물건이나 공간을 침범당하면 화가 날까?","body":"오늘 누군가 내 물건을 허락 없이 사용하거나, 내 공간을 마음대로 바꿨던 순간이 있었나요?\n\n생각보다 화가 나거나 불편했던 경험을 떠올려 보세요.\n\n그때 무엇이 가장 싫었나요?\n\n물건을 함부로 다룬 행동이었나요?\n내 의견을 묻지 않았다는 사실이었나요?\n\n어쩌면 물건이나 공간 자체보다 나의 선택이 존중받지 못했다는 느낌이 더 컸을지도 모릅니다.\n\n나는 다른 사람과의 관계에서 어디까지 허용하고 어디서부터 불편함을 느낄까요?\n\n내가 중요하게 생각하는 개인적인 영역은 무엇일까요?\n\n오늘의 불편함을 통해 내가 지키고 싶은 경계가 무엇인지 알아보세요."},{"day":9,"title":"나는 왜 누군가에게 사과받고 싶을까?","body":"오늘 누군가의 행동 때문에 마음이 상했던 순간이 있었나요?\n\n상대방은 아무 일 없다는 듯 행동하는데 나만 그 일을 기억하고 있는 상황.\n\n그때 무엇을 가장 바랐나요?\n\n미안하다는 말이었나요?\n내가 받은 상처를 알아주는 것이었나요?\n다시는 같은 일이 반복되지 않는 것이었나요?\n\n만약 상대방이 사과한다면 내 마음은 어떻게 달라질까요?\n\n혹시 사과를 받는 것이 단순히 기분을 풀기 위한 것이 아니라, 내가 겪은 일이 잘못된 일이었다는 확인을 받고 싶은 것은 아닐까요?\n\n오늘 내가 기다리고 있는 사과에는 어떤 의미가 담겨 있는지 살펴보세요.\n\n그 안에서 내가 관계에 바라는 존중의 모습을 발견할 수 있습니다."},{"day":10,"title":"나는 왜 변화가 생기면 불편할까?","body":"오늘 익숙했던 일상이 달라지는 순간이 있었나요?\n\n새로운 환경에 적응해야 하거나, 평소와 다른 방식으로 일을 해야 했던 순간.\n\n그때 어떤 기분이 들었나요?\n\n귀찮았나요?\n불안했나요?\n괜히 예전 방식이 더 좋게 느껴졌나요?\n\n새로운 것이 싫었던 걸까요, 아니면 익숙한 것을 잃는 느낌이 불편했던 걸까요?\n\n나는 변화가 생겼을 때 무엇을 가장 먼저 걱정하나요?\n\n내가 통제할 수 없는 상황인가요?\n앞으로 어떤 일이 생길지 모른다는 불확실함인가요?\n\n오늘 불편했던 변화를 떠올려 보세요.\n\n그 안에는 내가 안정감을 느끼기 위해 꼭 필요하다고 생각하는 조건이 숨어 있을 수 있습니다."},{"day":11,"title":"나는 왜 공평하지 않은 상황에 민감할까?","body":"오늘 누군가가 불공평한 대우를 받는 모습을 보거나, 내가 그런 상황을 겪었던 순간이 있었나요?\n\n다른 사람은 쉽게 넘어갔는데 나만 유난히 화가 났던 경험도 좋습니다.\n\n그때 어떤 생각이 들었나요?\n\n왜 저 사람만 혜택을 받을까?\n왜 내 몫은 당연하게 여길까?\n\n내가 중요하게 생각하는 공정함은 무엇일까요?\n\n혹시 과거에도 노력한 만큼 인정받지 못하거나, 내 몫을 제대로 받지 못했다고 느꼈던 경험이 있나요?\n\n오늘의 분노를 통해 내가 관계와 세상에서 중요하게 여기는 원칙을 살펴보세요.\n\n내가 유난히 민감하게 반응하는 상황에는 나만의 가치관이 담겨 있을 수 있습니다."},{"day":12,"title":"나는 왜 누군가의 관심이 다른 곳으로 향하면 서운할까?","body":"오늘 함께 있던 사람이 다른 사람에게 더 많은 관심을 보였던 순간이 있었나요?\n\n대화 중 내 이야기는 짧게 끝나고 다른 사람의 이야기는 길게 이어졌던 상황.\n\n그때 어떤 기분이 들었나요?\n\n소외된 느낌이었나요?\n내가 중요하지 않은 사람처럼 느껴졌나요?\n\n그 순간 내가 원했던 것은 무엇이었을까요?\n\n더 많은 관심이었을까요?\n나도 소중한 사람이라는 확인이었을까요?\n\n혹시 다른 사람의 관심을 받는 정도로 내가 관계에서 얼마나 중요한 사람인지 판단하고 있지는 않나요?\n\n오늘의 서운함을 따라가 보면 내가 관계 속에서 확인받고 싶은 것이 무엇인지 발견할 수 있습니다."},{"day":13,"title":"나는 왜 나에게 주어진 것을 당연하게 여길까?","body":"오늘 누군가 나를 위해 해준 일을 떠올려 보세요.\n\n가족이 대신 해준 집안일, 누군가 챙겨준 식사, 나를 위해 시간을 내준 사람.\n\n그 순간 고마웠나요? 아니면 자연스럽게 받아들였나요?\n\n반대로 내가 누군가를 위해 한 일은 왜 알아주지 않느냐며 서운했던 적은 없나요?\n\n왜 다른 사람의 수고는 쉽게 지나치면서 내 수고는 알아주길 바랐을까요?\n\n어쩌면 내가 노력한 만큼 인정받고 싶은 마음이 컸던 것은 아닐까요?\n\n오늘은 다른 사람이 해준 일을 떠올리며 내가 관계에서 주고받는 마음을 어떻게 바라보고 있는지 살펴보세요.\n\n내가 당연하게 여기는 것 속에도 누군가의 마음이 있을 수 있습니다."},{"day":14,"title":"나는 어떤 모습을 감추고 살아갈까?","body":"오늘 다른 사람에게 보여주고 싶지 않았던 나의 모습이 있었나요?\n\n질투하는 모습, 욕심내는 모습, 약한 모습, 누군가를 미워하는 모습.\n\n그런 감정이 생겼을 때 나는 어떻게 했나요?\n\n인정하기 싫어서 외면했나요?\n스스로 나쁜 사람이라고 판단했나요?\n\n그 모습을 다른 사람이 알게 된다면 어떤 일이 생길 것 같나요?\n\n혹시 나는 특정한 모습만 좋은 사람의 조건이라고 생각하며 살아온 것은 아닐까요?\n\n하지만 내가 느끼는 감정과 내가 실제로 선택하는 행동은 다릅니다.\n\n질투를 느꼈다고 반드시 누군가를 해치는 것은 아니고, 미움을 느꼈다고 나쁜 사람이 되는 것도 아닙니다.\n\n오늘은 내가 인정하기 싫었던 모습을 하나 떠올려 보세요.\n\n그 모습을 숨기고 싶었던 이유를 알아가는 것이 나를 이해하는 또 하나의 시작입니다."}];
 const SOUNDS=[["파도","wave","#D6D1CB"],["비","rain","#DBE3D8"],["바람","wind","#A8B8A1"],["장작","fire","#E6CFC3"]];
 const NAME={},COLOR={};
 SOUNDS.forEach(([n,f,c])=>{NAME[f]=n;COLOR[f]=c;});
 const KEY="moon:v2", BODY_MS=90000, IDLE_MS=60000;
-const TEXT_VERSION="set2";
-const Q=new URLSearchParams(location.search);
-const TEST_DAY = Q.has("day") ? Math.min(14,Math.max(1,parseInt(Q.get("day"))||1))-1 : null;
-const TEST_SND = Q.get("sound");
 
 /* ---------- 저장 ---------- */
 let local=false;
@@ -208,17 +171,13 @@ async function sset(d){
   }
   try{localStorage.setItem(KEY,s);}catch(e){}
 }
-let data={onboarded:false,startDate:null,bag:[],last:null,entries:[]};
+let data={onboarded:false,bag:[],last:null,entries:[]};
 
 /* ---------- 날짜 ---------- */
 const pad=n=>String(n).padStart(2,"0");
 const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const todayKey=()=>key(new Date());
 const krDate=k=>{const[,m,d]=k.split("-");return `${+m}월 ${+d}일`;};
-function dayGap(a,b){
-  const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d);};
-  return Math.round((p(b)-p(a))/86400000);
-}
 
 /* ---------- 소리 — 섞어서 하나씩 ---------- */
 function shuffle(a){
@@ -238,25 +197,10 @@ function drawSound(){
 }
 
 /* ---------- 오늘 ---------- */
-let preview=null;
 function entry(){
-  if(TEST_DAY!==null){
-    if(!preview){
-      const ok=SOUNDS.some(s=>s[1]===TEST_SND);
-      preview={date:todayKey(),day:TEST_DAY,
-               sound: ok?TEST_SND:SOUNDS[TEST_DAY%4][1], line:"",closed:false};
-    }
-    return preview;
-  }
   const t=todayKey();
   let e=data.entries.find(x=>x.date===t);
-  if(!e){
-    if(!data.startDate) data.startDate=t;
-    let gap=dayGap(data.startDate,t); if(gap<0) gap=0;
-    e={date:t,day:((gap%14)+14)%14,sound:drawSound(),line:"",closed:false};
-    data.entries.push(e);
-  }
-  if(typeof e.day!=="number") e.day=0;
+  if(!e){ e={date:t,sound:drawSound(),line:"",closed:false}; data.entries.push(e); }
   if(!e.sound) e.sound=drawSound();
   return e;
 }
@@ -315,20 +259,8 @@ function stopBody(){
 }
 function toMain(){
   const e=entry();
-  const d=DAYS[e.day]||DAYS[0];
-  $("rtitle").textContent=d.title;
-  const rb=$("rbody"); rb.innerHTML="";
-  d.body.split(/\n\s*\n/).forEach(t=>{
-    const p=document.createElement("p");
-    const s=t.trim();
-    p.textContent=s;
-    if(s.endsWith("?")) p.className="q";
-    rb.appendChild(p);
-  });
   $("paper").value=e.line||"";
-  show("s-main",mk(TEST_DAY!==null?("← 점검 "+(TEST_DAY+1)+"일차 · "+(NAME[e.sound]||"")):"←",
-       TEST_DAY!==null?()=>location.href="./check.html":toArrive)); grow();
-  $("s-main").scrollTop=0;
+  show("s-main",mk("←",toArrive)); grow();
 
   if(e.closed){
     $("mark").classList.add("on");
@@ -392,18 +324,12 @@ function download(){
 }
 
 /* ---------- 연결 ---------- */
-$("start").onclick=()=>{ (data.onboarded||TEST_DAY!==null)?toMain():show("s-intro",null); };
+$("start").onclick=()=>{ data.onboarded?toMain():show("s-intro",null); };
 $("ok").onclick=async()=>{ data.onboarded=true; await sset(data); toMain(); };
 
 (async()=>{
   const s=await sget();
   if(s&&Array.isArray(s.entries)) data=Object.assign(data,s);
-  if(data.textVersion!==TEXT_VERSION){
-    data.textVersion=TEXT_VERSION;
-    if(!data.startDate) data.startDate=todayKey();   // 있으면 건드리지 않음
-    await sset(data);
-  }
-  if(!data.startDate){ data.startDate=todayKey(); await sset(data); }
   preload(); toArrive();
 })();
 </script>
