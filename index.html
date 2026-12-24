@@ -201,7 +201,6 @@ async function sget(){
   try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null;}catch(e){return null;}
 }
 async function sset(d){
-  if(TEST_DAY!==null) return;            // 점검 모드에서는 저장하지 않음
   const s=JSON.stringify(d);
   if(!local && window.storage){
     try{const r=await window.storage.set(KEY,s); if(r) return;}catch(e){}
@@ -401,11 +400,10 @@ $("ok").onclick=async()=>{ data.onboarded=true; await sset(data); toMain(); };
   if(s&&Array.isArray(s.entries)) data=Object.assign(data,s);
   if(data.textVersion!==TEXT_VERSION){
     data.textVersion=TEXT_VERSION;
-    data.startDate=todayKey();
-    const t=data.entries.find(x=>x.date===todayKey());
-    if(t) t.day=0;
+    if(!data.startDate) data.startDate=todayKey();   // 있으면 건드리지 않음
     await sset(data);
   }
+  if(!data.startDate){ data.startDate=todayKey(); await sset(data); }
   preload(); toArrive();
 })();
 </script>
